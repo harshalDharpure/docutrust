@@ -7,6 +7,9 @@ class Handler(DemoHandler):
         if self.path == '/':
             body = Path(__file__).with_name('index.html').read_bytes()
             self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+        elif self.path == '/document_parser.js':
+            body = Path(__file__).with_name('document_parser.js').read_bytes()
+            self.send_response(200); self.send_header('Content-Type', 'text/javascript; charset=utf-8'); self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
         elif self.path.startswith('/api/demo?'):
             super().do_GET()
         else:

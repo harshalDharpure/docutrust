@@ -2,19 +2,19 @@
 
 Extract fields and evidence from predefined fictional document text.
 
-> **Status: live interview prototype.** [Open the demo](https://docutrust-kappa.vercel.app/). Text-only parsing demonstration: no OCR, file upload, document model, or real KYC verification.
+> **Status: live interview prototype.** [Open the demo](https://docutrust-kappa.vercel.app/). It parses predefined text and can inspect a small synthetic `.txt` file locally in your browser. There is no OCR, document model, or real KYC verification.
 
 ## Run locally
 
-Requires Python 3.10 or newer and no external dependencies. Run `python app.py`, then open http://127.0.0.1:8000. Run `python -m unittest -v` for the scenario tests.
+Requires Python 3.10 or newer and no external dependencies. Run `python app.py`, then open http://127.0.0.1:8000. Run `python -m unittest -v` for the scenario tests and `node --test document_parser.test.js` for local text parsing tests.
 
-The public handler supports only predefined fictional scenarios. It stores no data and performs no external actions. On 13 December 2026, the public page and both predefined backend scenarios were checked. This is not a production system.
+The public handler supports only predefined fictional scenarios. The optional `.txt` file is read and parsed in the visitor's browser and is not sent to the server. Use synthetic data only; the simple email mask is not complete PII protection. The demo is not a production system.
 
 ## What to show an interviewer
 
 1. Open the live demo and run **Complete synthetic form**.
 2. Switch to **Form with a missing field** and compare the returned result.
-3. Explain the trade-offs: Text-only parsing demonstration: no OCR, file upload, document model, or real KYC verification.
+3. Optionally select a small synthetic `.txt` file and inspect its fields locally. The parser supports `Name:` and `Reference:` lines; no OCR or real KYC verification is available.
 
 ## How the demo works
 
